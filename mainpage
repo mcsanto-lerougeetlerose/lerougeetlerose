@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Título do Trabalho - Le Rouge et le Rose</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            scarlet: '#FF2400',
+            candyPink: '#FFCCD6',
+            darkGray: '#1F1F1F',
+            mediumGray: '#3D3D3D',
+            lightGray: '#E5E5E5'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .lang { display: none; }
+    .lang-active { display: block; }
+  </style>
+</head>
+<body class="bg-white text-darkGray font-sans">
+
+  <!-- Header -->
+  <header class="w-full bg-scarlet text-white shadow-md">
+    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+      <a href="index.html" class="font-bold text-xl">Le Rouge et le Rose</a>
+      <div class="ml-4 flex items-center bg-white/10 rounded-sm">
+        <button id="lang-pt" class="px-3 py-1 text-sm font-medium">PT</button>
+        <button id="lang-en" class="px-3 py-1 text-sm font-medium">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-darkGray text-white">
+    <img src="https://via.placeholder.com/1200x400" alt="Imagem destaque" class="w-full h-96 object-cover opacity-70">
+    <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-6">
+      <h1 class="text-4xl font-bold mb-2">
+        <span class="lang lang-pt" data-lang="pt">Título do Trabalho</span>
+        <span class="lang lang-en" data-lang="en">Work Title</span>
+      </h1>
+      <p class="text-lg max-w-2xl">
+        <span class="lang lang-pt" data-lang="pt">Subtítulo ou descrição curta do trabalho.</span>
+        <span class="lang lang-en" data-lang="en">Subtitle or short description of the work.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Metadados -->
+  <section class="max-w-4xl mx-auto py-12 px-6 border-b border-lightGray">
+    <h2 class="text-2xl font-semibold text-scarlet mb-6">
+      <span class="lang lang-pt" data-lang="pt">Detalhes</span>
+      <span class="lang lang-en" data-lang="en">Details</span>
+    </h2>
+    <ul class="space-y-2 text-mediumGray">
+      <li><strong>Ano:</strong> 2024</li>
+      <li><strong>Tipo:</strong> Artigo científico</li>
+      <li><strong>Publicado em:</strong> Heritage (MDPI)</li>
+      <li><a href="link-do-pdf.pdf" class="text-scarlet underline">Download PDF</a></li>
+    </ul>
+  </section>
+
+  <!-- Resumo / Abstract -->
+  <section class="max-w-4xl mx-auto py-12 px-6">
+    <h2 class="text-2xl font-semibold text-scarlet mb-6">
+      <span class="lang lang-pt" data-lang="pt">Resumo</span>
+      <span class="lang lang-en" data-lang="en">Abstract</span>
+    </h2>
+    <p class="lang lang-pt lang-active text-lg leading-relaxed text-mediumGray" data-lang="pt">
+      Aqui entra o resumo em português do trabalho, explicando os objetivos, metodologia e principais conclusões.
+    </p>
+    <p class="lang lang-en text-lg leading-relaxed text-mediumGray" data-lang="en">
+      Here goes the abstract in English, describing the goals, methodology, and main conclusions.
+    </p>
+  </section>
+
+  <!-- Galeria de imagens relacionadas -->
+  <section class="max-w-6xl mx-auto py-12 px-6 bg-lightGray">
+    <h2 class="text-2xl font-semibold text-scarlet mb-6">
+      <span class="lang lang-pt" data-lang="pt">Galeria</span>
+      <span class="lang lang-en" data-lang="en">Gallery</span>
+    </h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <img src="https://via.placeholder.com/400x250" alt="Imagem relacionada" class="w-full h-48 object-cover shadow-md">
+      <img src="https://via.placeholder.com/400x250" alt="Imagem relacionada" class="w-full h-48 object-cover shadow-md">
+      <img src="https://via.placeholder.com/400x250" alt="Imagem relacionada" class="w-full h-48 object-cover shadow-md">
+    </div>
+  </section>
+
+  <!-- Voltar -->
+  <div class="max-w-4xl mx-auto py-12 px-6 text-center">
+    <a href="index.html#galeria" class="bg-scarlet text-white px-6 py-2 font-medium hover:bg-darkGray transition">
+      <span class="lang lang-pt" data-lang="pt">← Voltar à Galeria</span>
+      <span class="lang lang-en" data-lang="en">← Back to Gallery</span>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-scarlet text-white text-center py-6">
+    <p>&copy; 2025 Le Rouge et le Rose - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const btnPT = document.getElementById('lang-pt');
+    const btnEN = document.getElementById('lang-en');
+    const langs = document.querySelectorAll('.lang');
+
+    function setLang(lang) {
+      localStorage.setItem('site-lang', lang);
+      langs.forEach(el => {
+        if (el.dataset.lang === lang) {
+          el.classList.add('lang-active');
+        } else {
+          el.classList.remove('lang-active');
+        }
+      });
+      btnPT.setAttribute('aria-pressed', lang === 'pt');
+      btnEN.setAttribute('aria-pressed', lang === 'en');
+    }
+
+    btnPT.addEventListener('click', () => setLang('pt'));
+    btnEN.addEventListener('click', () => setLang('en'));
+
+    const saved = localStorage.getItem('site-lang') || (navigator.language.startsWith('en') ? 'en' : 'pt');
+    setLang(saved);
+  </script>
+</body>
+</html>
